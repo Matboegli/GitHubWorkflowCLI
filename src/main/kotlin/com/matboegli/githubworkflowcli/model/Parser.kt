@@ -19,27 +19,27 @@ object Parser {
                 "${workflowRun.headBranch}@${workflowRun.headSha}"
     }
 
-    fun parseJobLaunched(job: Job): String {
+    fun parseJobLaunched(job: Job, workflowName: String): String {
         require(job.startedAt != null) { "This should be only called on a started job" }
         return "[${DateHelper.timestamp(job.startedAt)}] " +
-                "job ${job.status} | ${job.name} | ${job.headBranch}@${job.headSha}"
+                "job ${job.status} | ${job.name} | $workflowName | ${job.headBranch}@${job.headSha}"
     }
 
-    fun parseJobFinished(job: Job): String {
+    fun parseJobFinished(job: Job, workflowName: String): String {
         require(FINISHED.contains(job.status)) { "This should be only called on a finished job" }
         return "[${DateHelper.timestamp(job.completedAt!!)}] " +
-                "job ${job.status.name} | ${job.name} | ${job.headBranch}@${job.headSha}"
+                "job ${job.status.name} | ${job.name} | $workflowName | ${job.headBranch}@${job.headSha}"
     }
 
-    fun parseStepLaunched(step: Step): String {
+    fun parseStepLaunched(step: Step, index: Int, total: Int, jobName: String, workflowRunName: String): String {
         require(step.startedAt != null) { "This should be only called on a started step" }
         return "[${DateHelper.timestamp(step.startedAt)}] " +
-                "step ${step.status.name} | ${step.name}"
+                "step ($index/$total) ${step.status.name} | ${step.name} | $jobName | $workflowRunName"
     }
 
-    fun parseStepFinished(step: Step): String {
+    fun parseStepFinished(step: Step, index: Int, total: Int, jobName: String, workflowRunName: String): String {
         require(FINISHED.contains(step.status)) { "This should be only called on a finished step" }
         return "[${DateHelper.timestamp(step.completedAt!!)}] " +
-                "step ${step.status.name} | ${step.name}"
+                "step ($index/$total) ${step.status.name} | ${step.name} | $jobName | $workflowRunName"
     }
 }

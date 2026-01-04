@@ -118,26 +118,27 @@ class GithubWorkflowMonitor(
 
                 //Display the job in progress only once
                 if (job.status == Status.IN_PROGRESS && previousStatus != job.status) {
-                    println(Parser.parseJobLaunched(job))
+                    println(Parser.parseJobLaunched(job, workflowName = run.name))
                 }
 
                 for ((index, step) in job.steps.withIndex()) {
                     //Pass the already completed steps
-                    if (index + 1 >= lastStartedNumber) {
-                        //Print only the new completed and started steps
-                        if (step.completedAt != null) {
-                            println(Parser.parseStepFinished(step))
-                            lastCompletedNumber = lastStartedNumber
-                        } else if (step.startedAt != null) {
-                            println(Parser.parseStepLaunched(step))
-                            lastStartedNumber++
-                        }
+                    val stepNumber = index + 1
+
+                    if (step.startedAt != null && step.completedAt == null && stepNumber > lastStartedNumber) {
+                        println(Parser.parseStepLaunched(step, index = index + 1, total = job.steps.size, jobName = job.name, workflowRunName =  run.name))
+                        lastStartedNumber = stepNumber
+                    }
+
+                    if (step.completedAt != null && stepNumber > lastCompletedNumber) {
+                        println(Parser.parseStepFinished(step, index = index + 1, total = job.steps.size, jobName = job.name, workflowRunName =  run.name))
+                        lastCompletedNumber = stepNumber
                     }
                 }
 
                 //Display the job finished only once
                 if (previousStatus != job.status && FINISHED.contains(job.status)) {
-                    println(Parser.parseJobFinished(job))
+                    println(Parser.parseJobFinished(job, workflowName = run.name))
                 }
 
                 newJobsIdState[job.id] = JobState(
