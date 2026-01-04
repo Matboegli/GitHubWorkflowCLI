@@ -105,7 +105,8 @@ class GithubWorkflowMonitor(
 
             //Display "queued and then started" or only "started" once
             if (!previousState.runsIdStatus.containsKey(run.id) ||
-                (previousState.runsIdStatus[run.id] == Status.QUEUED && run.status == Status.IN_PROGRESS)
+                (previousState.runsIdStatus[run.id] != run.status && run.status == Status.IN_PROGRESS) ||
+                (FINISHED.contains(run.status) && previousState.runsIdStatus[run.id] == null)
             ) {
                 println(Parser.parseWorkflowRunLaunched(workflowRun = run))
             }
@@ -117,7 +118,8 @@ class GithubWorkflowMonitor(
                 var lastCompletedNumber = previousJobState?.lastCompletedStepNumber ?: 0
 
                 //Display the job in progress only once
-                if (job.status == Status.IN_PROGRESS && previousStatus != job.status) {
+                if ((job.status == Status.IN_PROGRESS && previousStatus != job.status) ||
+                    (FINISHED.contains(job.status)) && previousStatus == null) {
                     println(Parser.parseJobLaunched(job, workflowName = run.name))
                 }
 

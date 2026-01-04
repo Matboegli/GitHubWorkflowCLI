@@ -43,4 +43,5 @@ bin/
 
 ### Mac OS ###
 .DS_Store
-/.gh-monitor-Matboegli-MatboegliMod-NeoForge-1.21.1.json
+/.gh-monitor-*
+/.idea/

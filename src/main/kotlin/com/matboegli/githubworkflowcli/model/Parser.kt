@@ -22,7 +22,7 @@ object Parser {
     fun parseJobLaunched(job: Job, workflowName: String): String {
         require(job.startedAt != null) { "This should be only called on a started job" }
         return "[${DateHelper.timestamp(job.startedAt)}] " +
-                "job ${job.status} | ${job.name} | $workflowName | ${job.headBranch}@${job.headSha}"
+                "job STARTED | ${job.name} | $workflowName | ${job.headBranch}@${job.headSha}"
     }
 
     fun parseJobFinished(job: Job, workflowName: String): String {
