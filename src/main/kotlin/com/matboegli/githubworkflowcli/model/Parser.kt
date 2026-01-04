@@ -31,15 +31,31 @@ object Parser {
                 "job ${job.status.name} | ${job.name} | $workflowName | ${job.headBranch}@${job.headSha}"
     }
 
-    fun parseStepLaunched(step: Step, index: Int, total: Int, jobName: String, workflowRunName: String): String {
+    fun parseStepLaunched(
+        step: Step,
+        index: Int,
+        total: Int,
+        jobName: String,
+        workflowRunName: String,
+        headBranch: String,
+        headSha: String
+    ): String {
         require(step.startedAt != null) { "This should be only called on a started step" }
         return "[${DateHelper.timestamp(step.startedAt)}] " +
-                "step ($index/$total) ${step.status.name} | ${step.name} | $jobName | $workflowRunName"
+                "step ($index/$total) ${step.status.name} | ${step.name} | $jobName | $workflowRunName | ${headBranch}@${headSha}"
     }
 
-    fun parseStepFinished(step: Step, index: Int, total: Int, jobName: String, workflowRunName: String): String {
+    fun parseStepFinished(
+        step: Step,
+        index: Int,
+        total: Int,
+        jobName: String,
+        workflowRunName: String,
+        headBranch: String,
+        headSha: String
+    ): String {
         require(FINISHED.contains(step.status)) { "This should be only called on a finished step" }
         return "[${DateHelper.timestamp(step.completedAt!!)}] " +
-                "step ($index/$total) ${step.status.name} | ${step.name} | $jobName | $workflowRunName"
+                "step ($index/$total) ${step.status.name} | ${step.name} | $jobName | $workflowRunName | ${headBranch}@${headSha}"
     }
 }

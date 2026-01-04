@@ -126,12 +126,32 @@ class GithubWorkflowMonitor(
                     val stepNumber = index + 1
 
                     if (step.startedAt != null && step.completedAt == null && stepNumber > lastStartedNumber) {
-                        println(Parser.parseStepLaunched(step, index = index + 1, total = job.steps.size, jobName = job.name, workflowRunName =  run.name))
+                        println(
+                            Parser.parseStepLaunched(
+                                step,
+                                index = index + 1,
+                                total = job.steps.size,
+                                jobName = job.name,
+                                workflowRunName = run.name,
+                                headBranch = job.headBranch,
+                                headSha = job.headSha,
+                            )
+                        )
                         lastStartedNumber = stepNumber
                     }
 
                     if (step.completedAt != null && stepNumber > lastCompletedNumber) {
-                        println(Parser.parseStepFinished(step, index = index + 1, total = job.steps.size, jobName = job.name, workflowRunName =  run.name))
+                        println(
+                            Parser.parseStepFinished(
+                                step,
+                                index = index + 1,
+                                total = job.steps.size,
+                                jobName = job.name,
+                                workflowRunName = run.name,
+                                headBranch = job.headBranch,
+                                headSha = job.headSha,
+                            )
+                        )
                         lastCompletedNumber = stepNumber
                     }
                 }
@@ -151,7 +171,8 @@ class GithubWorkflowMonitor(
             //Display the workflow finished only once
             if (previousState.runsIdStatus.containsKey(run.id) &&
                 previousState.runsIdStatus[run.id] != run.status &&
-                FINISHED.contains(run.status)) {
+                FINISHED.contains(run.status)
+            ) {
                 println(Parser.parseWorkflowRunFinished(workflowRun = run))
             }
         }
