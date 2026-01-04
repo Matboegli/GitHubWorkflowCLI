@@ -77,7 +77,6 @@ class GithubWorkflowMonitor(
                 break
             } catch (e: Exception) {
                 System.err.println("[${DateHelper.timestamp()}] ERROR: ${e.message}")
-                System.err.println(e.stackTrace.joinToString("\n"))
                 if (++errors >= 3) {
                     println("Shutting down because of repeated errors")
                     break
@@ -119,7 +118,8 @@ class GithubWorkflowMonitor(
 
                 //Display the job in progress only once
                 if ((job.status == Status.IN_PROGRESS && previousStatus != job.status) ||
-                    (FINISHED.contains(job.status)) && previousStatus == null) {
+                    (FINISHED.contains(job.status)) && previousStatus == null
+                ) {
                     println(Parser.parseJobLaunched(job, workflowName = run.name))
                 }
 
